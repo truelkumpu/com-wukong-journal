@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悟空体育 · 资料索引页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      background: linear-gradient(145deg, #fce5c8 0%, #f7d9b3 45%, #efc99a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.6;
+      color: #2e241e;
+    }
+
+    .page-wrap {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* ----- hero 区 ----- */
+    .hero {
+      background: #fffbf5;
+      border-radius: 48px 48px 24px 24px;
+      padding: 3.5rem 2.5rem 3rem;
+      box-shadow: 0 12px 28px rgba(145, 85, 35, 0.20);
+      margin-bottom: 2.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #fadcbf 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #4e2e1c;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #4a382c;
+      max-width: 780px;
+      position: relative;
+    }
+
+    .hero .tag-line {
+      display: inline-block;
+      margin-top: 1.8rem;
+      background: #e3c7a6;
+      color: #2f1f14;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* ----- 卡片通用 ----- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 2.8rem 0;
+    }
+
+    .card {
+      background: #fffbf5;
+      border-radius: 28px;
+      padding: 2rem 1.8rem 1.8rem;
+      box-shadow: 0 6px 16px rgba(110, 65, 30, 0.10);
+      transition: transform 0.15s ease, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px rgba(130, 75, 35, 0.12);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #4e2e1c;
+      margin-bottom: 0.9rem;
+      border-left: 4px solid #dba978;
+      padding-left: 0.8rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.98rem;
+      color: #3c2e24;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+
+    .card li {
+      padding: 0.4rem 0 0.4rem 1.2rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: #b5855a;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* ----- 说明区 (单栏宽卡片) ----- */
+    .explain-block {
+      background: #fffbf5;
+      border-radius: 32px;
+      padding: 2.6rem 2.8rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 8px 20px rgba(130, 70, 30, 0.08);
+    }
+
+    .explain-block h2 {
+      font-size: 1.8rem;
+      font-weight: 550;
+      color: #3e2a1c;
+      margin-bottom: 1.4rem;
+    }
+
+    .explain-block p {
+      margin-bottom: 1rem;
+      color: #3a2d22;
+    }
+
+    .explain-block a {
+      color: #9f6d3f;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #d7b695;
+      transition: border 0.2s, color 0.2s;
+    }
+
+    .explain-block a:hover {
+      color: #7b4f2a;
+      border-bottom: 1px solid #7b4f2a;
+    }
+
+    /* ----- FAQ 摘要 ----- */
+    .faq-section {
+      background: #fffbf5;
+      border-radius: 32px;
+      padding: 2.6rem 2.8rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 8px 20px rgba(130, 70, 30, 0.08);
+    }
+
+    .faq-section h2 {
+      font-size: 1.8rem;
+      font-weight: 550;
+      color: #3e2a1c;
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid #eddac9;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: #4e2e1c;
+      margin-bottom: 0.3rem;
+      font-size: 1.05rem;
+    }
+
+    .faq-a {
+      color: #3c2f25;
+      font-size: 0.96rem;
+    }
+
+    /* ----- 底部链接区域 ----- */
+    .bottom-links {
+      margin: 3rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 2.5rem;
+      background: transparent;
+    }
+
+    .bottom-links a {
+      display: inline-block;
+      background: #fffbf5;
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 500;
+      color: #4a3322;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(95, 55, 20, 0.08);
+      transition: background 0.2s, box-shadow 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .bottom-links a:hover {
+      background: #f7ede2;
+      box-shadow: 0 6px 14px rgba(120, 68, 28, 0.14);
+    }
+
+    .bottom-links .primary-link {
+      background: #dba978;
+      color: #2a1b10;
+      font-weight: 600;
+      box-shadow: 0 6px 14px rgba(148, 82, 32, 0.18);
+    }
+
+    .bottom-links .primary-link:hover {
+      background: #cc9365;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #594534;
+      opacity: 0.8;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 640px) {
+      body { padding: 1.5rem 1rem; }
+      .hero { padding: 2.4rem 1.6rem; }
+      .hero h1 { font-size: 2rem; }
+      .explain-block, .faq-section { padding: 2rem 1.4rem; }
+      .card-grid { gap: 1.2rem; }
+      .bottom-links { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>悟空体育 · 资料整理索引</h1>
+    <p>一份经过梳理的信息聚合页，围绕体育项目、赛事记录与内容检索，提供相对清晰的浏览路径。如果你正在查找与运动、赛事或体育文化相关的资料，这里或可成为起点。</p>
+    <span class="tag-line">信息整理 · 索引导向</span>
+  </div>
+
+  <!-- 优势区 (卡片网格) -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>内容结构</h3>
+      <ul>
+        <li>分类标签与主题归档</li>
+        <li>赛事资料、规则说明、文化背景</li>
+        <li>持续更新基础信息条目</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>检索习惯</h3>
+      <ul>
+        <li>按项目、年份、关键词筛选</li>
+        <li>提供简明摘要与延伸阅读建议</li>
+        <li>适合快速定位原始来源</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>使用场景</h3>
+      <ul>
+        <li>运动爱好者查阅历史记录</li>
+        <li>撰稿人、研究者收集素材</li>
+        <li>入门者了解基本框架</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 说明区 -->
+  <div class="explain-block">
+    <h2>关于这个索引页</h2>
+    <p>本页面以资料整理为出发点，不生产原始内容，而是协助归类、标注与导航。站点 <a href="https://com-wukong.com">悟空体育</a> 作为信息锚点，聚合了运动赛事、训练常识、项目发展等公开可查的素材，并将它们按逻辑分组展示。</p>
+    <p>索引本身的优势在于减少重复查找时间：我们将散落在多处的赛事数据、技术规则、术语解释等整合进统一的框架中，方便你按需取用。如果你正在准备一篇体育相关的报告，或想了解某个冷门项目的概要，这里提供的卡片和分类可以帮你快速过滤信息噪音。</p>
+    <p>体育信息的价值在于准确与可溯。因此每个专题卡片都附有来源参考或相关链接，部分内容会定期校对，尽力保持与官方或权威渠道一致。随着资料库更新，索引页也会同步调整结构。</p>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-section">
+    <h2>常见问题摘要</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Q：这里的资料是否包含实时比分或直播链接？</div>
+      <div class="faq-a">A：不包含。本索引侧重背景信息、规则解读与历史记录，不追踪即时赛事。如需实时数据建议直接访问赛事官网。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q：信息更新频率大概是多少？</div>
+      <div class="faq-a">A：主要依据赛季周期与公开资料变动，每季度做一次全面复核。重要规则变更会尽快补充。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q：我可以引用这里的资料做二次整理吗？</div>
+      <div class="faq-a">A：可以，但建议同时核实原始出处。本索引扮演的是导航角色，原始数据请以官方发布为准。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q：如何找到特定项目的详细规则？</div>
+      <div class="faq-a">A：每个卡片区域内均带有分类关键词，也可直接使用站内搜索功能（如果可用）。此外，<a href="https://com-wukong.com">悟空体育</a> 首页也提供了主要项目的快捷入口。</div>
+    </div>
+  </div>
+
+  <!-- 底部链接区 -->
+  <div class="bottom-links">
+    <a href="https://com-wukong.com" class="primary-link">悟空体育</a>
+    <a href="https://com-wukong.com">悟空体育</a>
+    <a href="https://com-wukong.com">悟空体育</a>
+    <a href="https://com-wukong.com">悟空体育</a>
+    <a href="https://com-wukong.com">悟空体育</a>
+  </div>
+
+  <footer>
+    索引页仅作资料整理参考 · 内容来源公开信息 · 具体以官方发布为准
+  </footer>
+
+</div>
+</body>
+</html>
